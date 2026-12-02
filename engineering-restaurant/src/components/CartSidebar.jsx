@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { useCart } from '../context/CartContext';
 import { Link } from 'react-router-dom';
@@ -5,11 +6,7 @@ import { X, Trash2 } from 'lucide-react';
 
 const CartSidebar = () => {
   const {
-    cart,
-    isCartOpen,
-    openCart,
     closeCart,
-    addToCart,
     removeFromCart,
     updateQuantity,
     getCartItemsWithDetails,
@@ -20,127 +17,180 @@ const CartSidebar = () => {
     placeOrderOnWhatsApp,
   } = useCart();
 
-  const handleClose = () => {
-    setTimeout(closeCart, 300);
-  };
-
   return (
-    <div
-      className={`fixed inset-0 z-40 bg-black/40 backdrop-blur-sm hidden md:block transition-all duration-300 ${
-        isCartOpen
-          ? 'block'
-          : 'hidden'
-      }`}
-    >
+    <>
+      {/* Background Overlay */}
       <div
-        className={`fixed top-0 right-0 w-80 max-w-md h-full bg-cream shadow-2xl transform transition-transform ${
-          isCartOpen ? 'translate-x-0' : 'translate-x-full'
-        } md:translate-x-0 transition-transform duration-300`}
-        onClick={handleClose}
+        className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm"
+        onClick={closeCart}
+        aria-hidden="true"
+      />
+
+      {/* Cart Sidebar */}
+      <aside
+        className="fixed top-0 right-0 z-[60] w-full sm:w-96 max-w-md h-full bg-cream shadow-2xl flex flex-col animate-slide-in"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping cart"
+        onClick={(e) => e.stopPropagation()}
       >
-        <div
-          className="h-full overflow-y-auto p-6"
-          style={{ maxHeight: 'calc(100vh - 120px)' }}
-        >
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-serif font-bold text-charcoal">My Cart</h2>
-            <button
-              onClick={handleClose}
-              className="text-charcoal/60 hover:text-charcoal transition-colors"
-            >
-              <X size={24} />
-            </button>
+        {/* Header */}
+        <div className="flex items-center justify-between p-6 border-b border-charcoal-100">
+          <div>
+            <h2 className="text-2xl font-serif font-bold text-charcoal">
+              My Cart
+            </h2>
+            <p className="text-sm text-charcoal/60 mt-1">
+              {itemCount} {itemCount === 1 ? 'item' : 'items'}
+            </p>
           </div>
 
+          <button
+            onClick={closeCart}
+            className="w-10 h-10 rounded-full flex items-center justify-center text-charcoal hover:bg-charcoal-50 transition-colors"
+            aria-label="Close cart"
+          >
+            <X size={24} />
+          </button>
+        </div>
+
+        {/* Cart Items */}
+        <div className="flex-1 overflow-y-auto p-6">
+
           {getCartItemsWithDetails.length === 0 ? (
-            <div className="text-center py-12">
-              <p className="text-charcoal/50 text-sm">Your cart is empty</p>
+            <div className="text-center py-16">
+              <div className="text-5xl mb-4">🛍️</div>
+
+              <h3 className="text-lg font-semibold text-charcoal">
+                Your cart is empty
+              </h3>
+
+              <p className="text-sm text-charcoal/60 mt-2">
+                Add some delicious dishes to get started.
+              </p>
+
               <Link
                 to="/menu"
-                className="mt-3 inline-block text-gold font-medium hover:underline transition-colors"
+                onClick={closeCart}
+                className="mt-5 inline-block text-gold font-semibold hover:underline"
               >
-                Start Ordering
+                Explore Our Menu
               </Link>
             </div>
           ) : (
             <div className="space-y-5">
+
               {getCartItemsWithDetails.map((item) => (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between px-4 py-3 rounded-lg bg-charcoal-50 border border-charcoal-100"
+                  className="flex gap-3 p-3 rounded-xl bg-charcoal-50 border border-charcoal-100"
                 >
-                  <div className="flex items-center gap-4">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-16 h-16 object-cover rounded-lg"
-                    />
-                    <div>
-                      <p className="font-medium text-charcoal">{item.name}</p>
-                      <p className="text-sm text-charcoal/60">Qty: {item.quantity}</p>
+                  {/* Product Image */}
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="w-20 h-20 object-cover rounded-lg"
+                  />
+
+                  {/* Product Details */}
+                  <div className="flex-1 min-w-0">
+
+                    <p className="font-semibold text-charcoal truncate">
+                      {item.name}
+                    </p>
+
+                    <p className="text-sm text-charcoal/60 mt-1">
+                      ₹{item.price}
+                    </p>
+
+                    {/* Quantity Controls */}
+                    <div className="flex items-center gap-3 mt-3">
+                      <button
+                        onClick={() =>
+                          updateQuantity(item.id, item.quantity - 1)
+                        }
+                        className="w-7 h-7 rounded-full border border-charcoal-300 text-charcoal hover:bg-burgundy-50"
+                        aria-label={`Decrease ${item.name} quantity`}
+                      >
+                        -
+                      </button>
+
+                      <span className="font-medium text-sm">
+                        {item.quantity}
+                      </span>
+
+                      <button
+                        onClick={() =>
+                          updateQuantity(item.id, item.quantity + 1)
+                        }
+                        className="w-7 h-7 rounded-full border border-charcoal-300 text-charcoal hover:bg-burgundy-50"
+                        aria-label={`Increase ${item.name} quantity`}
+                      >
+                        +
+                      </button>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  {/* Price and Remove */}
+                  <div className="flex flex-col items-end justify-between">
+                    <p className="font-semibold text-charcoal">
+                      ₹{item.price * item.quantity}
+                    </p>
+
                     <button
-                      onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                      className="w-8 h-8 rounded-full border border-charcoal-300 text-center text-charcoal/50 hover:text-burgundy-800 transition-colors"
-                      disabled={item.quantity <= 1}
+                      onClick={() => removeFromCart(item.id)}
+                      className="p-2 text-red-500 hover:bg-red-50 rounded-full transition-colors"
+                      aria-label={`Remove ${item.name}`}
                     >
-                      -
-                    </button>
-                    <span className="text-sm font-medium text-charcoal">{item.quantity}</span>
-                    <button
-                      onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                      className="w-8 h-8 rounded-full border border-charcoal-300 text-center text-charcoal/50 hover:text-burgundy-800 transition-colors"
-                    >
-                      +
+                      <Trash2 size={17} />
                     </button>
                   </div>
-
-                  <div className="text-right text-sm">
-                    <span className="text-charcoal">₹{item.price}</span>
-                    <span className="text-charcoal/60 ml-2">= ₹{item.price * item.quantity}</span>
-                  </div>
-
-                  <button
-                    onClick={() => removeFromCart(item.id)}
-                    className="ml-4 text-xs text-gold hover:text-burgundy-800 transition-colors"
-                    aria-label="Remove item"
-                  >
-                    <Check size={14} className="hidden" />
-                  </button>
                 </div>
               ))}
 
-              <div className="pt-4 border-t border-charcoal-100">
-                <div className="flex justify-between text-sm">
-                  <span>Subtotal</span>
-                  <span>₹{subtotal}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span>Delivery</span>
-                  <span>₹{deliveryCharge}</span>
-                </div>
-                <div className="mt-3 flex justify-between font-semibold text-charcoal">
-                  <span>Total</span>
-                  <span>₹{total}</span>
-                </div>
-              </div>
             </div>
           )}
-
-          <div className="mt-6 pt-6 border-t border-charcoal-100">
-            <button
-              onClick={placeOrderOnWhatsApp}
-              className="w-full btn-primary"
-            >
-              Place Order on WhatsApp
-            </button>
-          </div>
         </div>
-      </div>
-    </div>
+
+        {/* Cart Footer */}
+        {getCartItemsWithDetails.length > 0 && (
+          <div className="p-6 border-t border-charcoal-100 bg-cream">
+
+            <div className="space-y-3 text-sm">
+
+              <div className="flex justify-between">
+                <span className="text-charcoal/60">Subtotal</span>
+                <span className="font-medium">₹{subtotal}</span>
+              </div>
+
+              <div className="flex justify-between">
+                <span className="text-charcoal/60">Delivery Charge</span>
+                <span className="font-medium">
+                  {deliveryCharge === 0 ? 'FREE' : `₹${deliveryCharge}`}
+                </span>
+              </div>
+
+              <div className="flex justify-between pt-3 border-t border-charcoal-100 text-lg font-bold text-charcoal">
+                <span>Total</span>
+                <span>₹{total}</span>
+              </div>
+            </div>
+
+            <button
+              onClick={() => {
+                closeCart();
+                // Customer details must be collected before placing an order.
+              }}
+              className="w-full mt-5 btn-primary"
+            >
+              Continue to Checkout
+            </button>
+
+          </div>
+        )}
+
+      </aside>
+    </>
   );
 };
 
