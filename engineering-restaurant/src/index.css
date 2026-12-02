@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-charcoal font-sans antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  ::selection {
+    background: #c9a227;
+    color: #1a1a1a;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-burgundy-800 px-7 py-3 font-semibold text-white transition-all duration-300 hover:bg-burgundy-700 hover:shadow-lg hover:shadow-burgundy-800/30 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-burgundy-800 px-7 py-3 font-semibold text-burgundy-800 transition-all duration-300 hover:bg-burgundy-800 hover:text-white hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3 font-semibold text-charcoal transition-all duration-300 hover:bg-goldLight hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-20;
+  }
+
+  .heading-section {
+    @apply font-serif text-4xl md:text-5xl font-bold text-charcoal mb-4;
+  }
+
+  .text-accent {
+    @apply text-burgundy-800;
+  }
+
+  .bg-dark-section {
+    @apply bg-charcoal;
+  }
+
+  .container-custom {
+    @apply mx-auto px-6 md:px-12 lg:px-20;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f5f1ea;
+}
+::-webkit-scrollbar-thumb {
+  background: #b8955c;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9c7b35;
+}
+
+/* Selection color for inputs */
+input[type='checkbox'] {
+  accent-color: #8a1c51;
+}
+
+/* Hide number input spinners */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
