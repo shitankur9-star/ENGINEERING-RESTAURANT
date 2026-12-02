@@ -18,6 +18,10 @@ const Contact = () => {
           src="https://images.unsplash.com/photo-1509389087556-f497936dfaf0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80"
           alt="Restaurant exterior"
           className="absolute inset-0 w-full h-full object-cover opacity-40"
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src = 'https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80';
+          }}
         />
         <div className="relative z-10 text-center px-6">
           <h1 className="text-5xl md:text-6xl font-bold text-white font-serif">Contact Us</h1>

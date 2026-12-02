@@ -226,6 +226,10 @@ const Menu = () => {
                                 src={item.image}
                                 alt={item.name}
                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                onError={(e) => {
+                                  e.target.onerror = null;
+                                  e.target.src = 'https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';
+                                }}
                               />
                               <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
                                 {isFeatured && (

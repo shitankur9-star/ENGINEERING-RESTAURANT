@@ -1,6 +1,5 @@
 import React from 'react';
 import { useCart } from '../../context/CartContext';
-import { RESTAURANT } from '../../data/restaurant';
 
 const PopularDishes = () => {
   const { addToCart } = useCart();
@@ -11,13 +10,15 @@ const PopularDishes = () => {
   ];
 
   const featuredDishes = [
-    { id: 'paneer-butter-masala', title: 'Paneer Butter Masala', price: 240, description: 'Creamy paneer in tomato gravy', category: 'veg' },
-    { id: 'butter-chicken', title: 'Butter Chicken', price: 250, description: 'Chicken in tomato gravy with butter', category: 'non-veg' },
-    { id: 'kadai-paneer', title: 'Kadai Paneer', price: 220, description: 'Paneer in spicy tomato gravy', category: 'veg' },
-    { id: 'mutton-rogan-josh', title: 'Mutton Rogan Josh', price: 300, description: 'Slow-cooked mutton with spices', category: 'non-veg' },
-    { id: 'dal-makhani', title: 'Dal Makhani', price: 190, description: 'Black lentils in butter and cream', category: 'veg' },
-    { id: 'egg-curry', title: 'Egg Curry', price: 180, description: 'Hard-boiled eggs in spicy gravy', category: 'non-veg' },
+    { id: 'paneer-butter-masala', title: 'Paneer Butter Masala', price: 240, description: 'Creamy paneer in tomato gravy', category: 'veg', image: 'https://images.unsplash.com/photo-1631452180519-40d5bf9a0ff2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+    { id: 'butter-chicken', title: 'Butter Chicken', price: 250, description: 'Chicken in tomato gravy with butter', category: 'non-veg', image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+    { id: 'kadai-paneer', title: 'Kadai Paneer', price: 220, description: 'Paneer in spicy tomato gravy', category: 'veg', image: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+    { id: 'mutton-rogan-josh', title: 'Mutton Rogan Josh', price: 300, description: 'Slow-cooked mutton with spices', category: 'non-veg', image: 'https://images.unsplash.com/photo-1543017267-04e8a87e0d68?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+    { id: 'dal-makhani', title: 'Dal Makhani', price: 190, description: 'Black lentils in butter and cream', category: 'veg', image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
+    { id: 'egg-curry', title: 'Egg Curry', price: 180, description: 'Hard-boiled eggs in spicy gravy', category: 'non-veg', image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80' },
   ];
+
+  const fallbackImage = 'https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80';
 
   return (
     <section className="py-24">
@@ -37,9 +38,13 @@ const PopularDishes = () => {
                   className="rounded-3xl overflow-hidden border border-charcoal-100 hover:shadow-2xl hover:shadow-burgundy-800/20 transition-all duration-500"
                 >
                   <img
-                    src={`https://images.unsplash.com/photo-1555655986-699514d10f2f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80`}
+                    src={dish.image}
                     alt={dish.title}
                     className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = fallbackImage;
+                    }}
                   />
                   <div className="p-5">
                     <div className="flex items-center gap-2 mb-3">
@@ -71,7 +76,7 @@ const PopularDishes = () => {
                           id: dish.id,
                           name: dish.title,
                           price: dish.price,
-                          image: 'https://images.unsplash.com/photo-1555655986-699514d10f2f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                          image: dish.image,
                           veg: dish.category === 'veg',
                           quantity: 1,
                         })}

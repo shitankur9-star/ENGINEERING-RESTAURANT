@@ -104,6 +104,10 @@ const Gallery = () => {
           src={selectedImage.image}
           alt={selectedImage.title}
           className="w-full max-h-[80vh] object-contain rounded-xl"
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src = 'https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+          }}
         />
         <div className="mt-4 text-center">
           <h3 className="text-white text-xl font-bold">{selectedImage.title}</h3>
@@ -171,6 +175,10 @@ const Gallery = () => {
                     src={image.image}
                     alt={image.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = 'https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+                    }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300" />
                   <div className="absolute bottom-0 left-0 right-0 p-6 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">

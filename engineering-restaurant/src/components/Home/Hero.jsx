@@ -11,6 +11,10 @@ const Hero = () => {
           src="https://images.unsplash.com/photo-1543353219-c9b099f044a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80"
           alt="Hero food photography"
           className="w-full h-full object-cover object-center opacity-80"
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src = 'https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80';
+          }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900 via-transparent to-transparent" />
         <div className="absolute inset-0 bg-black/30" />

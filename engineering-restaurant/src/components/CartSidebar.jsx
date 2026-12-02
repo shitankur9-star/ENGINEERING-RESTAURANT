@@ -90,6 +90,10 @@ const CartSidebar = () => {
                     src={item.image}
                     alt={item.name}
                     className="w-20 h-20 object-cover rounded-lg"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = 'https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';
+                    }}
                   />
 
                   {/* Product Details */}
